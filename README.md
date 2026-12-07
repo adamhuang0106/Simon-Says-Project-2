@@ -37,3 +37,20 @@ The buttons use INPUT_PULLUP, so you don't need resistors for them.
 - Keep going until you mess up
  
 When the game ends, the Serial Monitor shows how many levels you got and your best score since the Arduino was turned on.
+
+Example:
+ 
+```
+Level 2:
+LED sequence: LR
+You pressed: LL
+Wrong! Game Over!
+Levels completed: 1
+Best this session: 1
+```
+ 
+## Notes
+ 
+- The longest the pattern can get is 50
+- You can change the speed and the timeout with the constants at the top of the code
+- The best score is stored in a static variable, so it resets when the Arduino resets
