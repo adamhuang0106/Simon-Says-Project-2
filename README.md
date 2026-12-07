@@ -12,3 +12,28 @@ The Arduino lights up a random pattern on two LEDs (green on the left, red on th
 - 2 push buttons
 - Piezo buzzer
 - Breadboard and wires
+
+## Wiring
+ 
+- Green LED -> pin 7 (with a resistor to GND)
+- Left button -> pin 6 and GND
+- Red LED -> pin 5 (with a resistor to GND)
+- Right button -> pin 4 and GND
+- Buzzer + -> pin 3, buzzer - -> GND
+ 
+The buttons use INPUT_PULLUP, so you don't need resistors for them.
+ 
+## How to run it
+ 
+1. Open the .ino file in the Arduino IDE
+2. Upload it to the Arduino
+3. Open the Serial Monitor at 9600 baud
+ 
+## How to play
+ 
+- Press either button to start
+- Watch the LEDs and listen to the sounds
+- Press the buttons in the same order
+- Keep going until you mess up
+ 
+When the game ends, the Serial Monitor shows how many levels you got and your best score since the Arduino was turned on.
