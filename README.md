@@ -22,7 +22,7 @@ The Arduino lights up a random pattern on two LEDs (green on the left, red on th
 - Buzzer + -> pin 3, buzzer - -> GND
  
 The buttons use INPUT_PULLUP, so you don't need resistors for them.
- 
+ <img width="1267" height="735" alt="image" src="https://github.com/user-attachments/assets/b5e77b4f-40a7-49a6-a6d0-8b345145e1dc" />
 ## How to run it
  
 1. Open the .ino file in the Arduino IDE
