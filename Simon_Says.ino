@@ -39,7 +39,7 @@ const int ROUND_TIMEOUT = 2;
 // ------------------------------------------------------------------
 // Game settings
 // ------------------------------------------------------------------
-// >>> TALK #10: max length is 50, and all the timings are constants here so they're easy to change
+
 const int MAX_LENGTH = 50;
 const int LIGHT_ON_MS = 250;
 const int LIGHT_OFF_MS = 250;
