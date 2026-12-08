@@ -12,6 +12,8 @@
     Right LED (red)   -> pin 5 (through a resistor to GND)
     Right button      -> pin 4 and GND (internal pull-up)
     Piezo (+)         -> pin 3, Piezo (-) -> GND
+
+  VIDEO NOTES: ctrl F "talk"
 */
 
 // ------------------------------------------------------------------
@@ -37,6 +39,7 @@ const int ROUND_TIMEOUT = 2;
 // ------------------------------------------------------------------
 // Game settings
 // ------------------------------------------------------------------
+// >>> TALK #10: max length is 50, and all the timings are constants here so they're easy to change
 const int MAX_LENGTH = 50;
 const int LIGHT_ON_MS = 250;
 const int LIGHT_OFF_MS = 250;
@@ -91,10 +94,12 @@ void playGameOverTune();
 
 // setup(): runs once, starts Serial and sets the pin modes
 void setup() {
+  // >>> TALK #2: this starts the Serial Monitor (shows level, pattern, presses, score)
   Serial.begin(9600);
   pinMode(LEFT_LED_PIN, OUTPUT);
   pinMode(RIGHT_LED_PIN, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
+  // >>> TALK #1: buttons use INPUT_PULLUP, so pressed = LOW and no extra resistors needed
   pinMode(LEFT_BUTTON_PIN, INPUT_PULLUP);   // pressed = LOW
   pinMode(RIGHT_BUTTON_PIN, INPUT_PULLUP);
 }
@@ -102,6 +107,7 @@ void setup() {
 // -----
 
 // loop(): runs one complete game, then starts over
+// >>> TALK #3: loop = wait for start, play the game, update best score, print summary, repeat
 void loop() {
   waitForStart();
   int score = playGame();
@@ -128,6 +134,7 @@ void waitForStart() {
     // wait for release
   }
   delay(DEBOUNCE_MS);
+  // >>> TALK #5: seed random with micros() when you press start, so every game is different
   randomSeed(micros());   // different sequence every game
 }
 
@@ -135,6 +142,7 @@ void waitForStart() {
 
 // playGame(): plays levels until the player loses, and returns the levels completed
 int playGame() {
+  // >>> TALK #4: the pattern is stored in an int array (0 = left, 1 = right)
   int sequence[MAX_LENGTH];   // the array that stores the lights
   int length = 0;
 
@@ -170,6 +178,7 @@ int playGame() {
 
 // extendSequence(): adds one random step (Left or Right) and returns the new length
 int extendSequence(int sequence[], int length) {
+  // >>> TALK #4 (cont.): each level adds one random step with random(2)
   sequence[length] = random(2);   // 0 = left, 1 = right
   return length + 1;
 }
@@ -177,6 +186,7 @@ int extendSequence(int sequence[], int length) {
 // -----
 
 // showSequence(): flashes the sequence on the LEDs and prints it
+// >>> TALK #6: showSequence loops through the array and flashes each LED
 void showSequence(int sequence[], int length) {
   Serial.print("LED sequence: ");
   for (int i = 0; i < length; i++) {
@@ -190,6 +200,7 @@ void showSequence(int sequence[], int length) {
 // -----
 
 // getPlayerResponse(): reads the player's presses and compares them to the sequence
+// >>> TALK #7: checks each press against the array, returns passed, wrong, or timeout
 int getPlayerResponse(int sequence[], int length) {
   Serial.print("You pressed: ");
 
@@ -229,6 +240,7 @@ void reportLoss(int result) {
 
 // updateBestScore(): remembers the best score between games using a static variable
 int updateBestScore(int score) {
+  // >>> TALK #9: static variable keeps the best score between games (resets when the Arduino resets)
   static int best = 0;   // keeps its value between calls
   if (score > best) {
     best = score;
@@ -266,6 +278,7 @@ int readButton() {
 // -----
 
 // waitForPress(): waits up to the timeout for a press, returns the side or SIDE_NONE
+// >>> TALK #8: uses millis() to check the buttons for up to 3 seconds, then gives up
 int waitForPress(unsigned long timeoutMs) {
   unsigned long startTime = millis();
 
